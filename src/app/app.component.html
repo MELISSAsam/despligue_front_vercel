@@ -1,0 +1,84 @@
+<style>
+:root {
+  --purple-dark: #2d1b4e;
+  --purple-light: #6a1b9a;
+  --pink-vibrant: #ff4081;
+  --pink-soft: #f48fb1;
+  --text-white: #ffffff;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+.glass-container {
+  background: linear-gradient(135deg, var(--purple-dark) 0%, #1a1a2e 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 2.5rem;
+  width: 90%;
+  max-width: 450px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  color: var(--text-white);
+  text-align: center;
+}
+
+.input-group { display: flex; gap: 10px; margin-top: 10px; }
+
+input {
+  flex: 1;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid var(--purple-light);
+  border-radius: 8px;
+  padding: 12px;
+  color: white;
+  outline: none;
+}
+
+input:focus { border-color: var(--pink-vibrant); box-shadow: 0 0 8px rgba(255, 64, 129, 0.4); }
+
+button {
+  background: linear-gradient(to right, var(--purple-light), var(--pink-vibrant));
+  border: none;
+  border-radius: 8px;
+  color: white;
+  padding: 10px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+button:hover { transform: scale(1.05); filter: brightness(1.2); }
+
+.status-msg {
+  background: rgba(0,0,0,0.2);
+  padding: 1rem;
+  border-radius: 10px;
+  margin-top: 0.5rem;
+  color: var(--pink-soft);
+  font-weight: 600;
+}
+</style>
+
+<div class="glass-container">
+  <div class="card">
+    <h1>APP 4 (Backend 53925)</h1>
+
+    <div class="input-group">
+      <input type="text" id="nombreInput" placeholder="Tu nombre">
+      <button (click)="enviarNombre()">Enviar a Backend 4</button>
+    </div>
+
+    <p id="respuestaTexto" class="status-msg"></p>
+  </div>
+</div>

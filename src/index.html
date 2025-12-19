@@ -1,13 +1,32 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html>
 <head>
-  <meta charset="utf-8">
-  <title>Frontend</title>
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <title>App 4 - Puerto 53925</title>
 </head>
 <body>
-  <app-root></app-root>
+    <h1>APP 4 (Backend 53925)</h1>
+    <input type="text" id="nombreInput" placeholder="Tu nombre">
+    <button onclick="enviarNombre()">Enviar a Backend 4</button>
+    <p id="respuestaTexto"></p>
+
+    <script>
+        async function enviarNombre() {
+            const nombre = document.getElementById('nombreInput').value;
+            const respuesta = document.getElementById('respuestaTexto');
+
+            try {
+                // IMPORTANTE: /api/saludar para que Nginx lo reconozca
+                const response = await fetch('/api/saludar', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ nombre: nombre })
+                });
+                const data = await response.json();
+                respuesta.innerText = data.mensaje;
+            } catch (e) {
+                respuesta.innerText = "Error en App 4";
+            }
+        }
+    </script>
 </body>
 </html>
